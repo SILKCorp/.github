@@ -1,0 +1,14 @@
+# SILKCorp/dot-github is a docs-only org profile: no build, no deploy. Its one gate checks that the
+# profile page and CLAUDE.md exist and are not empty, so a merge request cannot empty the page.
+stages: [test]
+
+docs-present:
+  stage: test
+  image: alpine:3
+  tags: [kubernetes]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - test -s profile/README.md
+    - test -s CLAUDE.md
